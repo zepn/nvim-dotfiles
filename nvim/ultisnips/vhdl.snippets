@@ -435,6 +435,31 @@ snip.rv = format_class(t[3])
 $4;
 endsnippet
 
+snippet "for in 'range"
+${4:`!p
+def format_class(path):
+  parts     = path.split(',')
+
+  if len(parts) == 1:
+    for part in parts:
+      part = part.strip()
+
+      if part == "generate":
+        return "gen_"
+      elif part == "loop":
+        return "lp_"
+
+  return ""
+
+snip.rv = format_class(t[3])
+`}:
+    for ${1:i} in ${2}'range ${3:generate}
+        $0
+    end $3
+$4;
+endsnippet
+
+
 snippet while
 ${3:lp_}:
     while ${1:i} ${2:loop}
